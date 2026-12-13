@@ -226,7 +226,7 @@ internal class AppListRepositoryImplHelper(
             hideWhenDisabledPackages: Array<String>,
         ) =
             when {
-                !showInstantApps && isInstantApp -> false
+                (!showInstantApps && isInstantApp) || isResourceOverlay -> false
                 !Flags.removeHiddenModuleUsage() && (packageName in hiddenSystemModules) -> false
                 packageName in hideWhenDisabledPackages -> enabled && !isDisabledUntilUsed
                 enabled -> true
